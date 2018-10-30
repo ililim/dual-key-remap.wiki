@@ -50,20 +50,20 @@ BACKSPACE
 TAB
 ENTER
 
-Up
-Left
-Right
-Down
-Home
-PageUp
-PageDown
-End
-Insert
-Delete
+UP
+LEFT
+RIGHT
+DOWN
+HOME
+PAGEUP
+PAGEDOWN
+END
+INSERT
+DELETE
 
-NumLock
-ScrollLock
-PrtSc
+NUMLOCK
+SCROLLLOCK
+PRTSC
 
 # Numlock keys
 NUM_0 through NUM_9
