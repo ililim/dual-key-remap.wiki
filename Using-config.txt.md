@@ -1,5 +1,3 @@
-# Using config.txt
-
 Whenever dual-key-remap.exe is run, it will look for a file called `config.txt` in the same directory. An example of this file looks like this:
 ```
 remap_key=KEY_NAME
