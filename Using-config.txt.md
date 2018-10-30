@@ -65,7 +65,7 @@ NUMLOCK
 SCROLLLOCK
 PRTSC
 
-# Numlock keys
+# Numpad keys
 NUM_0 through NUM_9
 NUM_*
 NUM_-
