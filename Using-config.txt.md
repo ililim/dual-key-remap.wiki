@@ -28,4 +28,4 @@ Certain modifiers have left and right variations (i.e. Shift). If you do not spe
 
 
 ## Virtual Key Names
-By default dual-key-map simulates real hardware key inputs, **which is what's best in almost all cases**. However, in the rare event that you have an incompatible hardware setup, virtual key codes can be used as an alternative instead. To use them simply refer to the keys by their [virtual key names](). All virtual codes are prefixed with `VK_`, e.g. `VK_8`, `VK_Y`, `VK_SHIFT`, `VK_CAPITAL`. These keys will be ignored by certain applications (mostly games relying on DirectX).
+By default dual-key-map simulates real hardware key inputs, **which is what's best in almost all cases**. However, in the rare event that you have an incompatible hardware setup, virtual key codes can be used as an alternative. To use them simply refer to the keys by their [virtual key names](). All virtual codes are prefixed with `VK_`, e.g. `VK_8`, `VK_Y`, `VK_SHIFT`, `VK_CAPITAL`. These keys will be ignored by certain applications (mostly games relying on DirectX).
