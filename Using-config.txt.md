@@ -22,9 +22,58 @@ Certain modifiers have left and right variations (i.e. Shift). If you do not spe
 
 ### Modifiers
 
-### Common Keys
+```
+# Modifiers
+CTRL
+SHIFT
+ALT
+WINDOWS
+LEFT_CTRL
+RIGHT_CTRL
+LEFT_SHIFT
+RIGHT_SHIFT
+LEFT_ALT
+RIGHT_ALT
+LEFT_WINDOWS
+RIGHT_WINDOWS
 
-### Novelty Keys
+# The following can be referred to literally:
+A through Z
+0 through 9
+F1 through F24
+
+# Common keys
+ESCAPE
+SPACE
+CAPSLOCK
+BACKSPACE
+TAB
+ENTER
+
+Up
+Left
+Right
+Down
+Home
+PageUp
+PageDown
+End
+Insert
+Delete
+
+NumLock
+ScrollLock
+PrtSc
+
+# Numlock keys
+NUM_0 through NUM_9
+NUM_*
+NUM_-
+NUM_+
+NUM_.
+NUM_Enter
+NUM_/
+```
 
 
 ## Virtual Key Names
