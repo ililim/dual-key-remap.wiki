@@ -100,6 +100,6 @@ KEY_US_SLASH
 KEY_US_TILDE
 ```
 
-### Help! My key isn't here!
+### Oh no! My key isn't here!
 
-If a key you need isn't listed please feel free to open a new issue and we can add it :)
+If a key you need isn't listed please feel free to open a new issue and we can add it 😉
