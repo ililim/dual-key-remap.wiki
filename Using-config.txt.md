@@ -1,54 +1,61 @@
-Whenever dual-key-remap.exe is run, it will look for a file called `config.txt` in the same directory. An example of this file looks like this:
+Wherever dual-key-remap.exe is run, it will look for a file called `config.txt` in the same directory. An example of this file looks like this:
 ```
-remap_key=KEY_NAME
-when_alone=KEY_NAME
-with_other=KEY_NAME
+remap_key=CAPSLOCK
+when_alone=ESC
+with_other=CTRL
 
-remap_key=KEY2_NAME
-when_alone=KEY2_NAME
-with_other=KEY2_NAME
+remap_key=SHIFT
+when_alone=SPACE
+with_other=SHIFT
 
-debug=0
+debug=1
 ```
 This file is case sensitive and does not allow extraneous characters (except empty lines).
 
 The following configuration options are available (they are required unless noted otherwise):
 
-`remap_key`: Key name that will trigger the dual key functionality.<br/>
-`when_alone`: Key name that will triggered when `remap_key` is pressed alone.<br/>
-`with_other`: Key name that will be triggered if another key is pressed while `remap_key` is held down.<br/>
-`debug`: (Optional) Either 1 or 0. If enabled the application will log all monitored and sent key inputs.<br/>
+`remap_key`: Key that will trigger the dual key functionality.<br/>
+`when_alone`: Key that will triggered when `remap_key` is pressed alone.<br/>
+`with_other`: Key that will be triggered if another key is pressed while `remap_key` is held down.<br/>
+`debug`: (Optional) Either `1` or `0`. If enabled the application will output detailed activity logs.<br/>
 
 You may remap any amount of keys by simply declaring the `remap-key, when_alone, with_other` settings multiple times, as seen in the example above.
 
-`KEY_NAME` refers to the names of the keys as specified below.
-
 ## Key Names
 
-Certain modifiers have left and right variations (i.e. Shift). If you do not specify the which key you're remapping, `remap_key` will remap both left and right modifiers and `when_alone`/`with_other` will trigger the left key by default.
+### Modifier Keys
+Certain modifiers have left and right variations. If you do not specify the which side you're remapping dual-key-remap will assume you're referring to the **left** key. To remap both sides simply add two remappings to your config.
 
 ```
-# Modifiers
 CTRL
-SHIFT
-ALT
-WINDOWS
 LEFT_CTRL
 RIGHT_CTRL
+
+SHIFT
 LEFT_SHIFT
 RIGHT_SHIFT
+
+ALT
 LEFT_ALT
 RIGHT_ALT
-LEFT_WINDOWS
-RIGHT_WINDOWS
 
-# The following can be referred to literally:
-A through Z
-0 through 9
-F1 through F24
-Punctuation characters: !@#$%^&*()_+-=[{]};:'"'`\|,<.>/?
+WIN
+LEFT_WIN
+RIGHT_WIN
+```
 
-# Common keys
+### Direction Keys
+
+```
+UP
+DOWN
+LEFT
+RIGHT
+```
+
+### General Keys
+
+```
 ESCAPE
 SPACE
 CAPSLOCK
@@ -60,26 +67,39 @@ UP
 LEFT
 RIGHT
 DOWN
-HOME
-PAGEUP
-PAGEDOWN
-END
+
 INSERT
 DELETE
+HOME
+END
+PAGE_UP
+PAGE_DOWN
 
 NUMLOCK
 SCROLLLOCK
-PRTSC
-
-# Numpad keys
-NUM_0 through NUM_9
-NUM_*
-NUM_-
-NUM_+
-NUM_.
-NUM_Enter
-NUM_/
+PRINT_SCREEN
+PAUSE
 ```
 
-## Virtual Key Names
-By default dual-key-map simulates real hardware key inputs, **which is what's best in almost all cases**. However, in the rare event that you have an incompatible hardware setup, virtual key codes can be used as an alternative. To use them simply refer to the keys by their [virtual key names](). All virtual codes are prefixed with `VK_`, e.g. `VK_8`, `VK_Y`, `VK_SHIFT`, `VK_CAPITAL`. These keys will be ignored by certain applications (mostly games relying on DirectX).
+### Character Keys
+
+> Note: Dual Key Remap specialized in modifier key remapping and has only limited support for abitrary character remapping.
+
+```
+KEY_A through KEY_Z
+KEY_0 through KEY_9
+
+PLUS
+COMMA
+MINUS
+PERIOD
+
+# The following keys can vary by keyboard. Names refer to US standard.
+KEY_US_SEMI
+KEY_US_SLASH
+KEY_US_TILDE
+```
+
+### Help! My key isn't here!
+
+If a key you need isn't listed please feel free to open a new issue and we can add it :)
