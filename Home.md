@@ -16,7 +16,7 @@ debug=1
 
 Rules:
 - Case sensitive
-- No extra whitespace or garbage
+- No extra whitespace or special characters
 - Empty lines and `#` comments allowed
 
 ## Config Options
