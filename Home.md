@@ -1,4 +1,7 @@
-Wherever dual-key-remap.exe is run, it will look for a file called `config.txt` in the same directory. An example of this file looks like this:
+# Configuration
+
+Program looks for `config.txt` in the same directory as the executable. Format:
+
 ```
 remap_key=CAPSLOCK
 when_alone=ESC
@@ -10,96 +13,109 @@ with_other=SHIFT
 
 debug=1
 ```
-This file is case sensitive and does not allow extraneous characters (except empty lines).
 
-The following configuration options are available (they are required unless noted otherwise):
+Rules:
+- Case sensitive
+- No extra whitespace or garbage
+- Empty lines and `#` comments allowed
 
-`remap_key`: Key that will trigger the dual key functionality.<br/>
-`when_alone`: Key that will triggered when `remap_key` is pressed alone.<br/>
-`with_other`: Key that will be triggered if another key is pressed while `remap_key` is held down.<br/>
-`debug`: (Optional) Either `1` or `0`. If enabled the application will output detailed activity logs.<br/>
+## Config Options
 
-You may remap any amount of keys by simply declaring the `remap-key, when_alone, with_other` settings multiple times, as seen in the example above.
+Required for each remap:
+- `remap_key` - key to hijack
+- `when_alone` - what to send when pressed alone
+- `with_other` - what to send when held with another key
 
-## Key Names
+Optional:
+- `debug` - set to `1` for logs, `0` to disable (also accepts `true`/`false`)
 
-### Modifier Keys
-Certain modifiers have left and right variations. If you do not specify the which side you're remapping dual-key-remap will assume you're referring to the **left** key. To remap both sides simply add two remappings to your config.
+Each remap needs all three required fields before starting the next one.
 
-```
-CTRL
-LEFT_CTRL
-RIGHT_CTRL
+# Key Names
 
-SHIFT
-LEFT_SHIFT
-RIGHT_SHIFT
+Names are case-sensitive. Use exactly as shown below.
 
-ALT
-LEFT_ALT
-RIGHT_ALT
+## Modifiers
 
-WIN
-LEFT_WIN
-RIGHT_WIN
-```
-
-### Direction Keys
+Default to left side. Add `LEFT_` or `RIGHT_` prefix for specific sides.
 
 ```
-UP
-DOWN
-LEFT
-RIGHT
+CTRL, LEFT_CTRL, RIGHT_CTRL
+SHIFT, LEFT_SHIFT, RIGHT_SHIFT
+ALT, LEFT_ALT, RIGHT_ALT
+WIN, LEFT_WIN, RIGHT_WIN
 ```
 
-### General Keys
+## Navigation
 
 ```
-ESCAPE
-SPACE
-CAPSLOCK
-BACKSPACE
-TAB
-ENTER
-
-UP
-LEFT
-RIGHT
-DOWN
-
-INSERT
-DELETE
-HOME
-END
-PAGE_UP
-PAGE_DOWN
-
-NUMLOCK
-SCROLLLOCK
-PRINT_SCREEN
-PAUSE
+UP, DOWN, LEFT, RIGHT
+INSERT, DELETE, HOME, END
+PAGE_UP, PAGE_DOWN
 ```
 
-### Character Keys
-
-> Note: Dual Key Remap specialized in modifier key remapping and has only limited support for abitrary character remapping.
+## Standard Keys
 
 ```
-KEY_A through KEY_Z
-KEY_0 through KEY_9
-
-PLUS
-COMMA
-MINUS
-PERIOD
-
-# The following keys can vary by keyboard. Names refer to US standard.
-KEY_US_SEMI
-KEY_US_SLASH
-KEY_US_TILDE
+ESCAPE, SPACE, CAPSLOCK, BACKSPACE, TAB, ENTER
+NUMLOCK, SCROLLLOCK, PRINT_SCREEN, PAUSE
 ```
 
-### Oh no! My key isn't here!
+## Letters and Numbers
 
-If a key you need isn't listed please feel free to open a new issue and we can add it 😉
+```
+KEY_A to KEY_Z
+KEY_0 to KEY_9
+NUM0 to NUM9 (numpad)
+NUM_ADD, NUM_SUBTRACT, NUM_MULTIPLY, NUM_DIVIDE, NUM_DECIMAL
+```
+
+## Function Keys
+
+```
+F1 to F24
+```
+
+## Symbols
+
+```
+PLUS, COMMA, MINUS, PERIOD
+LBRACKET, RBRACKET, BACKSLASH, APOSTROPHE
+US_SEMI, US_SLASH, US_TILDE (US keyboard layout)
+```
+
+## Media Keys
+
+```
+MEDIA_PLAY_PAUSE, MEDIA_NEXT_TRACK, MEDIA_PREV_TRACK, MEDIA_STOP
+VOLUME_MUTE, VOLUME_DOWN, VOLUME_UP
+```
+
+## Special
+
+```
+APPS (menu key)
+NOOP (do nothing)
+```
+
+Missing a key? Open an issue on GitHub.
+
+# Behavior
+
+## Startup
+
+- Looks for `config.txt` in executable directory
+- Validates all key names on startup
+- Auto-disables CAPSLOCK state if remapping it
+- Exits if another instance already running
+
+## Runtime
+
+- Runs at high priority to minimize input lag
+- Uses low-level keyboard/mouse hooks
+- Injects hardware scan codes for compatibility
+- Works in games and DirectX applications
+
+## Debug Mode
+
+Set `debug=1` in config or `DEBUG` environment variable. Shows detailed activity logs, otherwise runs silently.
