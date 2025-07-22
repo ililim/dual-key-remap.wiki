@@ -1,6 +1,6 @@
 # Configuration
 
-Program looks for `config.txt` in the same directory as the executable. Format:
+dual-key-remap.exe looks for `config.txt` in the same directory as the executable. Format:
 
 ```
 remap_key=CAPSLOCK
