@@ -22,12 +22,12 @@ Rules:
 ## Config Options
 
 Required for each remap:
-- `remap_key` - key to hijack
+- `remap_key` - key to remap
 - `when_alone` - what to send when pressed alone
 - `with_other` - what to send when held with another key
 
 Optional:
-- `debug` - set to `1` for logs, `0` to disable (also accepts `true`/`false`)
+- `debug` - set to `true` for logs, `false` to disable (also accepts `1`/`0`)
 
 Each remap needs all three required fields before starting the next one.
 
@@ -37,7 +37,7 @@ Names are case-sensitive. Use exactly as shown below.
 
 ## Modifiers
 
-Default to left side. Add `LEFT_` or `RIGHT_` prefix for specific sides.
+Add `LEFT_` or `RIGHT_` prefix for specific sides. When not specified we assume you mean left.
 
 ```
 CTRL, LEFT_CTRL, RIGHT_CTRL
@@ -106,7 +106,7 @@ Missing a key? Open an issue on GitHub.
 
 - Looks for `config.txt` in executable directory
 - Validates all key names on startup
-- Auto-disables CAPSLOCK state if remapping it
+- Auto turns off CAPSLOCK state if remapping it
 - Exits if another instance already running
 
 ## Runtime
