@@ -4,14 +4,12 @@ dual-key-remap.exe looks for `config.txt` in the same directory as the executabl
 
 ```
 remap_key=CAPSLOCK
-when_alone=ESC
+when_alone=ESCAPE
 with_other=CTRL
 
 remap_key=SHIFT
 when_alone=SPACE
 with_other=SHIFT
-
-debug=1
 ```
 
 Rules:
@@ -28,8 +26,69 @@ Required for each remap:
 
 Optional:
 - `debug` - set to `true` for logs, `false` to disable (also accepts `1`/`0`)
+- `show_tray` - set to `false` to hide the system tray icon (also accepts `1`/`0`, default: `true`)
+- `timeout_ms` - suppress `when_alone` if key held longer than this many milliseconds (e.g. `timeout_ms=500`)
 
 Each remap needs all three required fields before starting the next one.
+
+## Multi-key Chords
+
+Use `+` to press multiple keys simultaneously. All keys are pressed down together and released in reverse order (like holding modifiers):
+
+```
+# Hyper key: Ctrl+Alt+Shift modifier
+remap_key=RIGHT_WIN
+when_alone=NOOP
+with_other=CTRL+ALT+SHIFT
+
+# Open Start Menu with Ctrl+Escape
+remap_key=CAPSLOCK
+when_alone=CTRL+ESCAPE
+with_other=CTRL
+```
+
+Works in both `when_alone` and `with_other`. Note: `with_other` only supports `+` (chords), since modifiers need to stay held.
+
+## Sequential Steps
+
+Use `,` in `when_alone` to send keys in sequence. Each step is pressed and released before the next:
+
+```
+# Double-tap Escape
+remap_key=CAPSLOCK
+when_alone=ESCAPE,ESCAPE
+with_other=CTRL
+```
+
+Can be combined with chords: `when_alone=CTRL+KEY_K,CTRL+KEY_C` sends Ctrl+K then Ctrl+C.
+
+## Modifier Suppression
+
+Use `-` after `remap_key` to suppress companion modifiers. Useful if your laptop has a Copilot key that sends `LEFT_WIN+LEFT_SHIFT+F23` as three separate events. By the time we intercept F23, the modifiers already leaked through:
+
+```
+# Copilot key: release Win and Shift, send Ctrl on its own
+remap_key=F23-LEFT_WIN-LEFT_SHIFT
+when_alone=NOOP
+with_other=CTRL
+```
+
+When the remap activates, we send UP for each suppressed key to cancel it out. Works for any key that ships with unwanted modifier side-effects.
+
+## Tap Timeout
+
+Suppress the `when_alone` action if a key is held too long:
+
+```
+timeout_ms=500
+remap_key=CAPSLOCK
+when_alone=ESCAPE
+with_other=CTRL
+```
+
+If you hold CapsLock for more than 500ms without pressing another key, releasing it will send nothing (instead of Escape).
+
+`timeout_ms` can be configured globally or per-key. When set before any `remap_key`, it sets the global default. When set after `remap_key` but before the next one, it applies only to that specific key.
 
 # Key Names
 
@@ -109,6 +168,20 @@ Missing a key? Open an issue on GitHub.
 - Auto turns off CAPSLOCK state if remapping it
 - Exits if another instance already running
 
+## System Tray
+
+Dual Key Remap shows a tray icon by default. Right-click (or left-click) to access:
+
+- **Pause/Resume** - temporarily disable all remappings
+- **Edit config** - open config.txt in your default editor
+- **Show config folder** - reveal config.txt in Explorer
+- **Reload config** - apply config changes without restarting
+- **Start/Stop debug mode** - toggle debug logging
+- **Check updates** - open the latest release page
+- **Exit** - quit dual-key-remap
+
+Set `show_tray=0` in config to hide the tray icon.
+
 ## Runtime
 
 - Runs at high priority to minimize input lag
@@ -118,4 +191,4 @@ Missing a key? Open an issue on GitHub.
 
 ## Debug Mode
 
-Set `debug=1` in config or `DEBUG` environment variable. Shows detailed activity logs, otherwise runs silently.
+Set `debug=1` in config or `DEBUG` environment variable. Shows detailed activity logs, otherwise runs silently. Can also be toggled from the tray icon.
