@@ -40,9 +40,7 @@ remap_key=CAPSLOCK
 to=ESCAPE
 ```
 
-CapsLock becomes Escape. No dual-key behavior — the key always sends the same thing.
-
-Supports chords (`to=CTRL+ALT+DELETE`) and sequences (`to=CTRL+KEY_K,CTRL+KEY_C`). A single key is held while you hold the remap key. Multiple keys fire as a macro on each press.
+Supports chords (`to=CTRL+ALT+DELETE`) and sequences (`to=CTRL+KEY_K,CTRL+KEY_C`).
 
 Cannot be combined with `when_alone` or `with_other` on the same remap.
 
