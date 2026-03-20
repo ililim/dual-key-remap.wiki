@@ -13,7 +13,7 @@ with_other=SHIFT
 ```
 
 Rules:
-- Key names are case-insensitive
+- Case sensitive
 - No extra whitespace or special characters
 - Empty lines and `#` comments allowed
 
@@ -107,7 +107,7 @@ If you hold CapsLock for more than 500ms without pressing another key, releasing
 
 # Key Names
 
-Names are case-insensitive (`ESCAPE`, `Escape`, and `escape` all work).
+Names are case-sensitive. Use exactly as shown below.
 
 ## Modifiers
 
