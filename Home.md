@@ -13,7 +13,7 @@ with_other=SHIFT
 ```
 
 Rules:
-- Case sensitive
+- Key names are case-insensitive
 - No extra whitespace or special characters
 - Empty lines and `#` comments allowed
 
@@ -30,6 +30,21 @@ Optional:
 - `timeout_ms` - suppress `when_alone` if key held longer than this many milliseconds (e.g. `timeout_ms=500`)
 
 Each remap needs all three required fields before starting the next one.
+
+## Simple Remapping
+
+Use `to` to remap one key to another without any dual behavior:
+
+```
+remap_key=CAPSLOCK
+to=ESCAPE
+```
+
+CapsLock becomes Escape, always. No "when alone" vs "with other" logic.
+
+`to` supports chords (`to=CTRL+ALT+DELETE`) and sequences (`to=CTRL+KEY_K,CTRL+KEY_C`). A single key acts as a held substitution (held down while you hold the key). Multiple keys fire as a macro on each press.
+
+`remap_key` must come before `to`. You cannot use `to` together with `when_alone` or `with_other` on the same remap.
 
 ## Multi-key Chords
 
@@ -92,7 +107,7 @@ If you hold CapsLock for more than 500ms without pressing another key, releasing
 
 # Key Names
 
-Names are case-sensitive. Use exactly as shown below.
+Names are case-insensitive (`ESCAPE`, `Escape`, and `escape` all work).
 
 ## Modifiers
 
