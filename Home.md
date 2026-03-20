@@ -42,7 +42,6 @@ to=ESCAPE
 
 Supports chords (`to=CTRL+ALT+DELETE`) and sequences (`to=CTRL+KEY_K,CTRL+KEY_C`).
 
-Cannot be combined with `when_alone` or `with_other` on the same remap.
 
 ## Multi-key Chords
 
