@@ -33,18 +33,18 @@ Each remap needs all three required fields before starting the next one.
 
 ## Simple Remapping
 
-`to` - straight key substitution, no dual-key behavior.
+Use `to` instead of `when_alone`/`with_other` to remap one key to another:
 
 ```
 remap_key=CAPSLOCK
 to=ESCAPE
 ```
 
-Supports chords (`to=CTRL+ALT+DELETE`) and sequences (`to=CTRL+KEY_K,CTRL+KEY_C`).
+CapsLock becomes Escape. No dual-key behavior — the key always sends the same thing.
 
-Single key: held substitution (DOWN on press, UP on release). Multiple keys: macro (all steps fire on each press).
+Supports chords (`to=CTRL+ALT+DELETE`) and sequences (`to=CTRL+KEY_K,CTRL+KEY_C`). A single key is held while you hold the remap key. Multiple keys fire as a macro on each press.
 
-Mutually exclusive with `when_alone`/`with_other`.
+Cannot be combined with `when_alone` or `with_other` on the same remap.
 
 ## Multi-key Chords
 
